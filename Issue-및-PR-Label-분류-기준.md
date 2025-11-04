@@ -1,4 +1,4 @@
-이 문서는 Issue 및 Pull Request에서 사용되는 Label 분류 기준을 정의합니다.
+이 문서는 Issue 및 Pull Request에서 사용되는 Label 분류 기준을 정의한다.
 
 1. **Server**
    > 서버 관련 작업
