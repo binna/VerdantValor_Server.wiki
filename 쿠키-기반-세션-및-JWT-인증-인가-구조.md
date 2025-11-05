@@ -9,6 +9,8 @@
 현재는 **세션ID나 JWT와 같은 값을 담는 운반체**로 주로 사용된다  
 
 <br>
+<hr>
+<br>
 
 ### 세션 (Session)
 서버가 사용자 정보를 **서버 측 저장소(메모리/Redis/DB 등)** 에 보관하고,  
@@ -38,10 +40,12 @@
   세션을 구분하는 고유 ID
 2. IsAvailable  
   세션의 유효 상태(= 서버 접근 가능 여부)
-3. Session Data (Key-value Map)
-  세션ID별로 필요한 정보를 저장하며,
-  내부적으로 Dictionary<string, byte[]> 형태로 데이터를 관리함
+3. Session Data (Key-value Map)  
+  세션ID별로 필요한 정보를 저장하며,  
+  내부적으로 Dictionary<string, byte[]> 형태로 데이터를 관리함  
 
+<br>
+<hr>
 <br>
 
 ### JWT(Json Web Token)
