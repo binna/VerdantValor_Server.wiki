@@ -51,3 +51,8 @@ Serilog를 통합하면 Console/File 등 다양한 Sink를 통해 로그를 구�
 > **Sink(싱크)**   
 > Serilog에서 출력 대상(output target)을 확장하는 라이브러리 단위  
 > 예: `Serilog.Sinks.Console`, `Serilog.Sinks.File`, `Serilog.Sinks.Seq`  
+
+<br>
+
+> Serilog는 ASP.NET Core의 로깅 인프라를 확장하면서,  
+> 구조적 로그(Structured Log)를 다양한 Sink를 통해 효율적으로 수집·분석할 수 있게 한다
