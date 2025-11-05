@@ -47,5 +47,5 @@ Serilog를 통합하면 Console/File 등 다양한 Sink를 통해 로그를 구�
 `ILogger` 인터페이스 기반의 기존 코드와 완벽히 호환된다.
 
 > **Sink(싱크)**   
-> Serilog에서 출력 대상(output target)을 확장하는 라이브러리 단위
-> 예: `Serilog.Sinks.Console`, `Serilog.Sinks.File`, `Serilog.Sinks.Seq`
+> Serilog에서 출력 대상(output target)을 확장하는 라이브러리 단위  
+> 예: `Serilog.Sinks.Console`, `Serilog.Sinks.File`, `Serilog.Sinks.Seq`  
