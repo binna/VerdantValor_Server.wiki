@@ -40,7 +40,7 @@
   세션을 구분하는 고유 ID
 2. **IsAvailable**  
   세션의 유효 상태(= 서버 접근 가능 여부)
-3. **Session Data (Key-value Map)**  
+3. **Session Data (Key-Value Map)**  
   세션ID별로 필요한 정보를 저장하며,  
   내부적으로 Dictionary<string, byte[]> 형태로 데이터를 관리함  
 
