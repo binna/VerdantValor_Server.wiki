@@ -18,7 +18,7 @@ Driver 로드 필요 없음 → Connection 획득 → 쿼리 작업 → 결과 �
 <hr>
 <br>
 
-** JDBC는 Java 표준 API, ADO.NET은 .NET에 통합된 Provider 기반 프레임워크라는 차이가 있다 **
+**JDBC는 Java 표준 API, ADO.NET은 .NET에 통합된 Provider 기반 프레임워크라는 차이가 있다**
 
 <br>
 <hr>
