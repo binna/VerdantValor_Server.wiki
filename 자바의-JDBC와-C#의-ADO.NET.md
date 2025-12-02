@@ -11,8 +11,8 @@ Driver 로드 반드시 필요 → Connection 획득 → 쿼리 작업 → 결�
 <br>
 
 ### ADO.NET
-.NET용 데이터 엑세스 프레임워크
-Driver 로드 필요 없음 → Connection 획득 → 쿼리 작업 → 결과 처리 → 리소스 정리
+.NET용 데이터 엑세스 프레임워크     
+Driver 로드 필요 없음 → Connection 획득 → 쿼리 작업 → 결과 처리 → 리소스 정리      
 
 <br>
 <hr>
