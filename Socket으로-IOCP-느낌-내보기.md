@@ -1,5 +1,11 @@
-Socket으로 IOCP 느낌 내보기
+실제 IOCP API를 직접 사용하지는 않지만,    
+Socket + SocketAsyncEventArgs를 이용해   
+IOCP의 이벤트 기반 비동기 모델과 유사한 구조를 만들어본 과정을 정리한다.  
 
+
+IOCP의 핵심은 “비동기 요청” 그 자체보다도 다음 구조에 있다.
+1. I/O 작업을 미리 OS에 등록한다
+2. I/O가 완료되면 이벤트()
 
 
 
