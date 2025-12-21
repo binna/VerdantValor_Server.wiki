@@ -149,8 +149,6 @@ internal class Server
 
 </details>
 
-
-
 <details>
   <summary>클라이언트 소스보기</summary>
 
@@ -165,7 +163,7 @@ internal class Client
 {
     static void Main(string[] args)
     {
-        var socket = new Socket(
+        var clientSocket = new Socket(
             AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
         var endPoint = new IPEndPoint(IPAddress.Loopback, 20000);
 
@@ -173,9 +171,9 @@ internal class Client
         arg.RemoteEndPoint = endPoint;
         arg.Completed += ConnectCompleted;
 
-        var bConnectPending = socket.ConnectAsync(arg);
+        var bConnectPending = clientSocket.ConnectAsync(arg);
         if (!bConnectPending)
-            ConnectCompleted(socket, arg);
+            ConnectCompleted(clientSocket, arg);
 
         // 프로그램 종료 방지용 루프
         while (true)
@@ -244,6 +242,146 @@ APM은 Begin과 End 메서드 쌍을 통해 비동기 작업의 시작과 완료
 
 즉, 비동기 작업이 완료되면 등록된 콜백이 호출되고,    
 콜백 내부에서 End 메서드를 통해 비동기 작업의 결과를 회수한다.
+
+<br>
+
+<details>
+  <summary>서버 소스보기</summary>
+
+```
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+
+namespace ChatServer;
+
+internal class Server
+{
+    static void Main(string[] args)
+    {
+        var serverSocket = new Socket(
+            AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        var endPoint = new IPEndPoint(IPAddress.Loopback, 20000);
+
+        serverSocket.Bind(endPoint);
+        serverSocket.Listen(10);
+
+        serverSocket.BeginAccept(AcceptCompleted, serverSocket);
+        
+        while (true)
+            Thread.Sleep(1000);
+    }
+    
+    private static void AcceptCompleted(IAsyncResult asyncResult)
+    {
+        var serverSocket = (Socket)asyncResult.AsyncState!;
+        var clientSocket = serverSocket.EndAccept(asyncResult);
+
+        Console.WriteLine($"{clientSocket.RemoteEndPoint}");
+        
+        serverSocket.BeginAccept(AcceptCompleted, serverSocket);
+        
+        var receiveBuffer = new byte[256];
+        clientSocket.BeginReceive(
+            receiveBuffer, 0, receiveBuffer.Length, 
+            SocketFlags.None, 
+            ReceiveCompleted, 
+            (clientSocket, receiveBuffer));
+    }
+
+    private static void ReceiveCompleted(IAsyncResult asyncResult)
+    {
+        (Socket socket, byte[] buffer) = ((Socket, byte[]))asyncResult.AsyncState!;
+        var bufferSize = socket.EndReceive(asyncResult);
+
+        if (bufferSize < 1)
+        {
+            socket.Dispose();
+            return;
+        }
+
+        Console.WriteLine(Encoding.UTF8.GetString(buffer));
+
+        var receiveBuffer = new byte[256];
+        socket.BeginReceive(
+            receiveBuffer, 0, receiveBuffer.Length,
+            SocketFlags.None,
+            ReceiveCompleted,
+            (socket, receiveBuffer));
+    }
+}
+```
+
+</details>
+
+
+<details>
+  <summary>클라이언트 소스보기</summary>
+
+```
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+
+namespace ChatServer.Client;
+
+internal class Client
+{
+    static void Main(string[] args)
+    {
+        var clientSocket = new Socket(
+            AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        var endPoint = new IPEndPoint(IPAddress.Loopback, 20000);
+        
+        clientSocket.BeginConnect(endPoint, ConnectCompleted, clientSocket);
+        
+        while (true)
+            Thread.Sleep(1000);
+    }
+    
+    private static void ConnectCompleted(IAsyncResult asyncResult)
+    {
+        var socket = (Socket)asyncResult.AsyncState!;
+        socket.EndConnect(asyncResult);
+        
+        var str = Console.ReadLine();
+        if (str == null)
+        {
+            socket.Dispose();
+            return;
+        }
+        
+        var sendBuffer = Encoding.UTF8.GetBytes(str);
+        socket.BeginSend(
+            sendBuffer, 0, sendBuffer.Length, 
+            SocketFlags.None, 
+            SendCompleted, 
+            socket);
+    }
+
+    private static void SendCompleted(IAsyncResult asyncResult)
+    {
+        var socket = (Socket)asyncResult.AsyncState!;
+        socket.EndSend(asyncResult);
+    
+        var str = Console.ReadLine();
+        if (str == null)
+        {
+            socket.Dispose();
+            return;
+        }
+        
+        var sendBuffer = Encoding.UTF8.GetBytes(str);
+        socket.BeginSend(
+            sendBuffer, 0, sendBuffer.Length, 
+            SocketFlags.None, 
+            SendCompleted, 
+            socket);
+    }
+}
+```
+
+</details>
 
 <br>
 
