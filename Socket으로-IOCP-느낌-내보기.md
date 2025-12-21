@@ -250,8 +250,12 @@ internal class Client
 
 ### APM (Begin/End 기반 비동기 패턴)
 
-APM은 .NET 초기에 정의된 비동기 프로그래밍 패턴이다
+.NET 초기에 사용했던 비동기 패턴이다.
 
 <br>
 
 ---
+
+### TAP (Task 기반 비동기 패턴)
+
+.NET에서 현재 표준으로 사용한다.
