@@ -403,7 +403,53 @@ Task를 통해 비동기 작업의 시작과 완료를 표현하는 방식이다
   <summary>서버 소스보기</summary>
 
 ```
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+
+namespace ChatServer;
+
+internal class Server
+{
+    static async Task Main(string[] args)
+    {
+        var serverSocket = new Socket(
+            AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        var endPoint = new IPEndPoint(IPAddress.Loopback, 20000);
+
+        serverSocket.Bind(endPoint);
+        serverSocket.Listen(10);
+
+        while (true)
+        {
+            var clientSocket = await serverSocket.AcceptAsync();
+            Console.WriteLine($"{clientSocket.RemoteEndPoint}");
+            ThreadPool.QueueUserWorkItem(ReadAsync, clientSocket);
+        }
+    }
+    
+    private static async void ReadAsync(object? sender)
+    {
+        var clientSocket = (Socket)sender!;
+
+        while (true)
+        {
+            var buffer = new byte[256];
+            var bufferSize = 
+                await clientSocket.ReceiveAsync(buffer, SocketFlags.None);
+            
+            if (bufferSize < 1)
+            {
+                clientSocket.Dispose();
+                return;
+            }
+
+            Console.WriteLine(Encoding.UTF8.GetString(buffer));
+        }
+    }
+}
 ```
+
 </details>
 
 
@@ -411,6 +457,37 @@ Task를 통해 비동기 작업의 시작과 완료를 표현하는 방식이다
   <summary>클라이언트 소스보기</summary>
 
 ```
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+
+namespace ChatServer.Client;
+
+internal class Client
+{
+    static async Task Main(string[] args)
+    {
+        var clientSocket = new Socket(
+            AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        var endPoint = new IPEndPoint(IPAddress.Loopback, 20000);
+        
+        await clientSocket.ConnectAsync(endPoint);
+
+        while (true)
+        {
+            var str = Console.ReadLine();
+            
+            if (str == null)
+            {
+                clientSocket.Dispose();
+                return;
+            }
+            
+            var sendBuffer = Encoding.UTF8.GetBytes(str);
+            await clientSocket.SendAsync(sendBuffer, SocketFlags.None);
+        }
+    }
+}
 ```
 
 </details>
