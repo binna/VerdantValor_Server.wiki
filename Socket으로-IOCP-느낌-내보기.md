@@ -206,7 +206,7 @@ internal class Client
         
         // 콘솔에서 받은 문자열이 null일 때 
         //  콘솔이 닫혔거나 입력 스트림이 종료된 상태
-        if (str is null)
+        if (str == null)
         {
             socket.Shutdown(SocketShutdown.Both);
             socket.Dispose();
