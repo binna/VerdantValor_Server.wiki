@@ -241,3 +241,17 @@ internal class Client
 ```
 
 </details>
+
+<br>
+
+---
+
+<br>
+
+### APM (Begin/End 기반 비동기 패턴)
+
+APM은 .NET 초기에 정의된 비동기 프로그래밍 패턴이다
+
+<br>
+
+---
