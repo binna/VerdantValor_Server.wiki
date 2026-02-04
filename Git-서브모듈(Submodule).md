@@ -63,4 +63,4 @@ git submodule update --recursive
 
 예전에 어뮤징파크에서 SVN을 사용할 때는    
 비슷한 기능으로 SVN External Link를 이용해 여러 서버에서 공통으로 사용하는 DTO를 공유했는데,    
-이번에는 Git 환경에서 그 역할을 Submodule로 구성했다.
+이번에는 Git 환경에서 그 역할을 Submodule로 구성했다.    
