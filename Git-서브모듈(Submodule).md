@@ -48,7 +48,7 @@ git submodule update --recursive
 <br>
 
 현재 프로젝트에서는 [메인 레포지토리](https://github.com/binna/VerdantValor_Server) 안에 
-[서브 모듈 레포지토리](https://github.com/binna/VerdantValor_Shared)를 두어 관리하고 있다.
+[서브모듈 레포지토리](https://github.com/binna/VerdantValor_Shared)를 두어 관리하고 있다.
 
 <br>
 
