@@ -1,16 +1,17 @@
-## 가이드라인
-* [Issue 및 PR Label 분류 기준](./Issue-및-PR-Label-분류-기준)    
-* [Priority 우선순위 정책](./Priority-우선순위-정책)  
-* [서버 구조(Architecture)](./서버-구조(Architecture))
+# 가이드라인
+- [Issue 및 PR Label 분류 기준](./Issue-및-PR-Label-분류-기준)    
+- [Priority 우선순위 정책](./Priority-우선순위-정책)  
+- [서버 구조(Architecture)](./서버-구조(Architecture))
 
 <br>
 
-## 기술 지식 베이스
-* [문자 인코딩](./문자-인코딩)  
-* [패키지 형식/메타 데이터/msi/exe/zip/iso/배치 파일](./패키지-형식,-메타-데이터,-msi,-exe,-zip,-iso,-배치-파일)   
-* [sealed 제한자(=한정자)/자바와 C# enum 차이](sealed-제한자(=한정자),-자바와-C%23-enum-차이)      
-* [자바의 JDBC와 C#의 ADO.NET](자바의-JDBC와-C%23의-ADO.NET)       
-* [쿠키 기반 세션 및 JWT 인증 인가 구조](./쿠키-기반-세션-및-JWT-인증-인가-구조)  
-* [로깅 및 Serilog](./로깅-및-Serilog)
-* [Git 서브모듈(Submodule)](Git-서브모듈(Submodule))
-* [C# 비동기 패턴 3종 세트](./C%23-비동기-패턴-3종-세트)
+# 기술 지식 베이스
+- [문자 인코딩](./문자-인코딩)  
+- [패키지 형식/메타 데이터/msi/exe/zip/iso/배치 파일](./패키지-형식,-메타-데이터,-msi,-exe,-zip,-iso,-배치-파일)   
+- [sealed 제한자(=한정자)/자바와 C# enum 차이](sealed-제한자(=한정자),-자바와-C%23-enum-차이)      
+- [자바의 JDBC와 C#의 ADO.NET](자바의-JDBC와-C%23의-ADO.NET)       
+- [쿠키 기반 세션 및 JWT 인증 인가 구조](./쿠키-기반-세션-및-JWT-인증-인가-구조)  
+- [로깅 및 Serilog](./로깅-및-Serilog)
+- [Git 서브모듈(Submodule)](./Git-서브모듈(Submodule))
+- [관심사-분리](./관심사-분리)
+- [C# 비동기 패턴 3종 세트](./C%23-비동기-패턴-3종-세트)
