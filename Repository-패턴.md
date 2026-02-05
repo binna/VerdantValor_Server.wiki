@@ -11,8 +11,6 @@
 도메인 계층이 데이터 저장소를 직접 다루지 않도록 하여    
 데이터 접근과 관련된 구현 세부 사항을 숨기기 위한 패턴이다.    
 
-
-
 - [Repositories](https://github.com/binna/VerdantValor_Server/tree/main/SharedLibrary/Efcore/Repositories)
 
 <br>
