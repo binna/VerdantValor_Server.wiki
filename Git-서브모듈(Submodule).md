@@ -52,7 +52,7 @@ git submodule update --recursive
 
 <br>
 
-### 왜?
+### 왜 사용?
 서버와 클라이언트에서 공통으로 사용하는 코드를 공유하기 위해 사용했다.
 
 <br>
