@@ -56,8 +56,8 @@ C#의 StackExchange.Redis에서 제공하는 락 관련 API를 사용해 구성�
 
 <br>
 
-- `LockTake`   : `SET NX + TTL` 기반으로 락 획득    
+- `LockTake`: `SET NX + TTL` 기반으로 락 획득    
 - `LockRelease`: 토큰 비교 후 안전한 락 해제    
-- `LockExtend` : 현재 보유 중인 락의 TTL 연장    
+- `LockExtend`: 현재 보유 중인 락의 TTL 연장    
 
 <br>
