@@ -47,6 +47,37 @@ Read, Write 과정에서 무한 대기가 발생했다.
 [코드 1](https://github.com/binna/VerdantValor_Server/blob/main/SharedLibrary/Redis/Implementations/DistributedLockRawRedis.cs#L91), 
 [코드 2](https://github.com/binna/VerdantValor_Server/blob/main/SharedLibrary/Redis/Implementations/DistributedLockRawRedis.cs#L122)
 
+<br>
 
+---
 
+<br>
 
+## StackExchange.Redis를 이용한 분산 락 구현 ([구현코드](https://github.com/binna/VerdantValor_Server/blob/main/SharedLibrary/Redis/Implementations/DistributedLockStackExchange.cs))
+
+StackExchange.Redis 라이브러리를 사용하면 분산 락을 편하게 구현할 수 있다.
+
+<br>
+
+LockTake과 LockRelease를 사용할 수도 있지만,    
+앞서 구현한 방식과 동일하게 Redis 명령 기반으로 구성하기 위해    
+StringSetAsync와 Lua 스크립트를 사용했다.    
+
+<br>
+
+StringSetAsync는 Redis의 SET NX PX 명령과 동일한 역할을 하며,    
+When.NotExists 옵션을 통해 키가 존재하지 않을 때만 값을 설정하여 락을 획득하고,    
+expiry를 통해 TTL을 설정한다.    
+```
+Task<bool> StringSetAsync(RedisKey key, RedisValue value, TimeSpan? expiry, When when);
+```
+
+<br>
+
+ScriptEvaluateAsync를 통해 Lua 스크립트를 실행하여,    
+락 해제 시 원자적으로 처리되도록 했다.   
+```
+Task<RedisResult> ScriptEvaluateAsync(string script, RedisKey[]? keys = null, RedisValue[]? values = null, CommandFlags flags = CommandFlags.None);
+```
+
+<br>
