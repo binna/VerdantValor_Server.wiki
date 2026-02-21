@@ -1,6 +1,3 @@
-
-
-
 ## 1. TcpClient를 이용한 Redis 서버 직접 연결 ([구현코드](https://github.com/binna/VerdantValor_Server/blob/main/SharedLibrary/Redis/Implementations/DistributedLockRawRedis.cs))
 
 DB 커넥션 풀에서 아이디어를 얻어,     
