@@ -8,7 +8,7 @@ DB 커넥션 풀에서 아이디어를 얻어,
 ### Redis 응답
 
 Redis는 다양한 타입을 반환하지만,    
-Distributed Lock을 구현하는 과정에서는 integer, string, nil 세 가지 타입만 사용되었다.    
+Distributed Lock을 구현하는 과정에서는 `integer`, `string`, `nil` 세 가지 타입만 사용되었다.    
 
 <br>
 
@@ -76,5 +76,11 @@ ScriptEvaluateAsync를 통해 Lua 스크립트를 실행하여,
 ```
 Task<RedisResult> ScriptEvaluateAsync(string script, RedisKey[]? keys = null, RedisValue[]? values = null, CommandFlags flags = CommandFlags.None);
 ```
+
+<br>
+
+## + 추가적으로 
+Redis의 `integer` 응답은 StackExchange.Redis 내부에서 `long`으로 매핑된다.    
+<img width="900" height="500" alt="image" src="https://github.com/user-attachments/assets/0afecfbb-468e-456b-90ad-13f312edc28d" />
 
 <br>
