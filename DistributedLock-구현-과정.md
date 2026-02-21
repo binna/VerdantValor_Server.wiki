@@ -55,7 +55,7 @@ Read, Write 과정에서 무한 대기가 발생했다.
 
 ## StackExchange.Redis를 이용한 분산 락 구현 ([구현코드](https://github.com/binna/VerdantValor_Server/blob/main/SharedLibrary/Redis/Implementations/DistributedLockStackExchange.cs))
 
-StackExchange.Redis 라이브러리를 사용하면 분산 락을 편하게 구현할 수 있다.
+StackExchange.Redis 라이브러리를 사용하면 분산 락을 편리하게 구현할 수 있다.
 
 <br>
 
@@ -75,7 +75,7 @@ Task<bool> StringSetAsync(RedisKey key, RedisValue value, TimeSpan? expiry, When
 <br>
 
 ScriptEvaluateAsync를 통해 Lua 스크립트를 실행하여,    
-락 해제 시 원자적을 보장했다.   
+락 해제 시 원자성을 보장했다.   
 ```
 Task<RedisResult> ScriptEvaluateAsync(string script, RedisKey[]? keys = null, RedisValue[]? values = null, CommandFlags flags = CommandFlags.None);
 ```
