@@ -75,7 +75,7 @@ Task<bool> StringSetAsync(RedisKey key, RedisValue value, TimeSpan? expiry, When
 <br>
 
 ScriptEvaluateAsync를 통해 Lua 스크립트를 실행하여,    
-락 해제 시 원자적으로 처리되도록 했다.   
+락 해제 시 원자적을 보장했다.   
 ```
 Task<RedisResult> ScriptEvaluateAsync(string script, RedisKey[]? keys = null, RedisValue[]? values = null, CommandFlags flags = CommandFlags.None);
 ```
